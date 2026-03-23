@@ -1,0 +1,204 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Titanic Survival Analysis Report</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 40px;
+            background-color: #f5f5f5;
+        }
+        h1 {
+            color: #2c3e50;
+            text-align: center;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 10px;
+        }
+        h2 {
+            color: #2980b9;
+            margin-top: 30px;
+        }
+        .insight {
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .stat {
+            font-size: 24px;
+            font-weight: bold;
+            color: #e74c3c;
+        }
+        .highlight {
+            background-color: #f39c12;
+            padding: 2px 6px;
+            border-radius: 4px;
+            color: white;
+        }
+        .visualization {
+            margin: 30px 0;
+            text-align: center;
+        }
+        .visualization img {
+            max-width: 100%;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: center;
+        }
+        th {
+            background-color: #3498db;
+            color: white;
+        }
+        tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+        .footer {
+            text-align: center;
+            margin-top: 50px;
+            padding: 20px;
+            background-color: #2c3e50;
+            color: white;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Titanic Survival Analysis Report</h1>
+
+    <div class="insight">
+        <h2>Dataset Overview</h2>
+        <p><strong>Total Passengers:</strong> 891</p>
+        <p><strong>Total Survivors:</strong> 342</p>
+        <p><strong>Overall Survival Rate:</strong> <span class="stat">38.4%</span></p>
+    </div>
+
+    <div class="insight">
+        <h2>1. Gender Impact</h2>
+        <p><strong>Females:</strong> <span class="stat">74.20%</span> survival rate</p>
+        <p><strong>Males:</strong> <span class="stat">18.89%</span> survival rate</p>
+        <p><strong>Key Finding:</strong> Women were <span class="highlight">3.9x more likely</span> to survive than men</p>
+
+        <div class="visualization">
+            <img src="titanic_visualizations/gender_survival.png" alt="Survival by Gender">
+        </div>
+    </div>
+
+    <div class="insight">
+        <h2>2. Class Impact</h2>
+        <table>
+            <tr>
+                <th>Passenger Class</th>
+                <th>Survival Rate</th>
+            </tr>
+            <tr>
+                <td>1st Class</td>
+                <td>62.96%</td>
+            </tr>
+            <tr>
+                <td>2nd Class</td>
+                <td>47.28%</td>
+            </tr>
+            <tr>
+                <td>3rd Class</td>
+                <td>24.24%</td>
+            </tr>
+        </table>
+        <p><strong>Key Finding:</strong> 1st class passengers were <span class="highlight">2.6x more likely</span> to survive than 3rd class</p>
+
+        <div class="visualization">
+            <img src="titanic_visualizations/class_survival.png" alt="Survival by Class">
+        </div>
+    </div>
+
+    <div class="insight">
+        <h2>3. Age Impact</h2>
+        <table>
+            <tr>
+                <th>Age Group</th>
+                <th>Survival Rate</th>
+            </tr>
+            <tr>
+                <td>Child (0-12)</td>
+                <td>57.97%</td>
+            </tr>
+            <tr>
+                <td>Teen (13-18)</td>
+                <td>42.86%</td>
+            </tr>
+            <tr>
+                <td>Adult (19-35)</td>
+                <td>35.33%</td>
+            </tr>
+            <tr>
+                <td>Middle Age (36-60)</td>
+                <td>40.00%</td>
+            </tr>
+            <tr>
+                <td>Senior (60+)</td>
+                <td>22.73%</td>
+            </tr>
+        </table>
+        <p><strong>Key Finding:</strong> Children were <span class="highlight">2.6x more likely</span> to survive than seniors</p>
+
+        <div class="visualization">
+            <img src="titanic_visualizations/age_group_survival.png" alt="Survival by Age Group">
+        </div>
+    </div>
+
+    <div class="insight">
+        <h2>4. Combined Impact (Class + Gender)</h2>
+        <table>
+            <tr>
+                <th>Class</th>
+                <th>Women Survival</th>
+                <th>Men Survival</th>
+            </tr>
+            <tr>
+                <td>First Class</td>
+                <td>96.8%</td>
+                <td>36.9%</td>
+            </tr>
+            <tr>
+                <td>Second Class</td>
+                <td>92.1%</td>
+                <td>15.7%</td>
+            </tr>
+            <tr>
+                <td>Third Class</td>
+                <td>50.0%</td>
+                <td>13.5%</td>
+            </tr>
+        </table>
+
+        <div class="visualization">
+            <img src="titanic_visualizations/combined_survival.png" alt="Survival by Class and Gender">
+        </div>
+    </div>
+
+    <div class="insight">
+        <h2>Age Distribution</h2>
+        <div class="visualization">
+            <img src="titanic_visualizations/age_distribution.png" alt="Age Distribution">
+        </div>
+    </div>
+
+    <div class="footer">
+        <h3>Conclusion</h3>
+        <p><strong>Safest profile:</strong> First Class Woman (96.8% survival)</p>
+        <p><strong>Most vulnerable profile:</strong> Third Class Man (13.5% survival)</p>
+        <p>Project Completed: March 23, 2026</p>
+    </div>
+</body>
+</html>
